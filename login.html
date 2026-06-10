@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Ecole secondaire de Kabirizi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+  <main class="login-page">
+    <section class="login-visual" aria-label="Animated school login background">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit orbit-three"></div>
+      <a class="brand login-brand" href="index.html">
+        <img class="brand-logo" src="assets/school-logo.png" alt="Ecole secondaire de Kabirizi logo">
+        <span><strong>Ecole secondaire de Kabirizi</strong><small>Secure portal</small></span>
+      </a>
+      <div class="login-message">
+        <p class="eyebrow">School Portal</p>
+        <h1>Welcome back.</h1>
+        <p>Access attendance, announcements, staff tools, class information, and daily school operations.</p>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <a class="back-link" href="index.html">Back to website</a>
+      <form class="login-form" data-login-form>
+        <h2 id="login-title">Admin Login</h2>
+        <p>Enter admin credentials to access the dashboard</p>
+        <label>
+          Admin Password
+          <input type="password" name="adminPassword" placeholder="Enter admin password" autocomplete="current-password" required>
+        </label>
+        <button class="button primary full" type="submit">Sign In</button>
+        <a class="button secondary full portal-link" href="signup.html">Create Account</a>
+        <p class="form-note login-note" data-login-note aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

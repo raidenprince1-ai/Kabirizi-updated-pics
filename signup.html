@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | Ecole secondaire de Kabirizi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+  <main class="login-page">
+    <section class="login-visual"><a class="brand login-brand" href="index.html"><img class="brand-logo" src="assets/school-logo.png" alt="Ecole secondaire de Kabirizi logo"><span><strong>Ecole secondaire de Kabirizi</strong><small>Create account</small></span></a><div class="login-message"><p class="eyebrow">Sign Up</p><h1>Create your portal account.</h1><p>Student, teacher, and family accounts are saved in the browser database for this demo website.</p></div></section>
+    <section class="login-panel">
+      <a class="back-link" href="login.html">Back to login</a>
+      <form class="login-form" data-signup-form>
+        <h2>Sign Up</h2>
+        <p>Create a local account for the school portal.</p>
+        <label>Full name<input type="text" name="name" required></label>
+        <label>Email address<input type="email" name="email" required></label>
+        <label>Role<select name="role"><option>Student</option><option>Teacher</option><option>Parent</option></select></label>
+        <label>Password<input type="password" name="password" required></label>
+        <button class="button primary full" type="submit">Create Account</button>
+        <p class="form-note" data-signup-note aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

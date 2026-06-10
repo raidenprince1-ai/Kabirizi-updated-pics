@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Ecole secondaire de Kabirizi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body" data-admin-page>
+  <aside class="admin-sidebar">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/school-logo.png" alt="Ecole secondaire de Kabirizi logo">
+      <span><strong>Ecole secondaire de Kabirizi</strong><small>Admin dashboard</small></span>
+    </a>
+    <nav class="admin-nav" aria-label="Admin navigation">
+      <a href="#overview">Overview</a>
+      <a href="#media">Gallery Uploads</a>
+      <a href="#news-admin">News</a>
+      <a href="#babyeyi">Babyeyi</a>
+      <a href="#students">Students</a>
+      <a href="#teachers">Teachers</a>
+      <a href="#donations">Donations</a>
+      <a href="#accounts">Accounts</a>
+      <a href="#announcements">Announcements</a>
+    </nav>
+    <button class="button secondary admin-logout" type="button" data-logout>Log Out</button>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar animate-rise">
+      <div>
+        <p class="section-kicker">Admin Section</p>
+        <h1>School Operations Dashboard</h1>
+      </div>
+      <a class="button primary" href="index.html">View Website</a>
+    </header>
+
+    <section class="admin-stats animate-rise" id="overview" aria-label="School overview">
+      <article><span>Total Students</span><strong data-count-students>0</strong><p>Saved in database</p></article>
+      <article><span>Total Teachers</span><strong data-count-teachers>0</strong><p>Subjects assigned</p></article>
+      <article><span>Donations</span><strong data-count-donations>$0</strong><p>Total pledged</p></article>
+      <article><span>Accounts</span><strong data-count-accounts>0</strong><p>Signed up users</p></article>
+    </section>
+
+    <section class="admin-grid">
+      <article class="admin-card wide" id="media">
+        <div class="card-heading"><h2>Gallery Image Upload</h2><button class="mini-button" type="button" data-clear-gallery>Clear Gallery</button></div>
+        <form class="admin-form compact-form media-form" data-gallery-form>
+          <label>Image title<input name="title" type="text" placeholder="Science lab" required></label>
+          <label>Image file<input name="image" type="file" accept="image/*" required></label>
+          <label>Caption<input name="caption" type="text" placeholder="Short caption"></label>
+          <button class="button primary" type="submit">Upload Image</button>
+        </form>
+        <div class="admin-gallery-list" data-admin-gallery></div>
+      </article>
+
+      <article class="admin-card wide" id="news-admin">
+        <div class="card-heading"><h2>News Publishing</h2><button class="mini-button" type="button" data-clear-news>Clear News</button></div>
+        <form class="admin-form compact-form media-form" data-news-form>
+          <label>Category<input name="category" type="text" placeholder="Academics" required></label>
+          <label>Title<input name="title" type="text" placeholder="News title" required></label>
+          <label>Date<input name="date" type="date" required></label>
+          <button class="button primary" type="submit">Publish News</button>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Category</th><th>Title</th><th>Date</th><th>Action</th></tr></thead><tbody data-admin-news></tbody></table></div>
+      </article>
+
+      <article class="admin-card wide" id="babyeyi">
+        <div class="card-heading"><h2>Babyeyi Panel</h2><button class="mini-button" type="button" data-clear-babyeyi>Clear Babyeyi</button></div>
+        <form class="admin-form compact-form media-form" data-babyeyi-form>
+          <label>Parent name<input name="name" type="text" required></label>
+          <label>Student<input name="student" type="text" required></label>
+          <label>Phone<input name="phone" type="text" required></label>
+          <label>Message<input name="message" type="text" placeholder="Class parent, meeting note"></label>
+          <label>Attachment (image or PDF)<input name="attachment" type="file" accept="image/*,.pdf"></label>
+          <button class="button primary" type="submit">Save Babyeyi</button>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Student</th><th>Phone</th><th>Attachment</th><th>Action</th></tr></thead><tbody data-admin-babyeyi></tbody></table></div>
+      </article>
+
+      <article class="admin-card wide" id="students">
+        <div class="card-heading"><h2>Students and Classes</h2><button class="mini-button" type="button" data-clear-students>Clear Students</button></div>
+        <form class="admin-form compact-form" data-student-form>
+          <label>Student name<input name="name" type="text" required></label>
+          <label>Class<input name="className" type="text" placeholder="Senior 3" required></label>
+          <label>Status<select name="status"><option>Present</option><option>Late</option><option>Absent</option><option>Transferred</option></select></label>
+          <button class="button primary" type="submit">Add Student</button>
+        </form>
+        <div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Class</th><th>Status</th><th>Action</th></tr></thead><tbody data-admin-students></tbody></table>
+        </div>
+      </article>
+
+      <article class="admin-card wide" id="teachers">
+        <div class="card-heading"><h2>Teachers and Subjects</h2><button class="mini-button" type="button" data-clear-teachers>Clear Teachers</button></div>
+        <form class="admin-form compact-form" data-teacher-form>
+          <label>Teacher name<input name="name" type="text" required></label>
+          <label>Subject<input name="subject" type="text" placeholder="Mathematics" required></label>
+          <label>Contact<input name="contact" type="text" placeholder="teacher@kabirizi.edu"></label>
+          <button class="button primary" type="submit">Add Teacher</button>
+        </form>
+        <div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Subject</th><th>Contact</th><th>Action</th></tr></thead><tbody data-admin-teachers></tbody></table>
+        </div>
+      </article>
+
+      <article class="admin-card" id="donations">
+        <h2>Donation Records</h2>
+        <div class="table-wrap">
+          <table><thead><tr><th>Donor</th><th>Amount</th><th>Purpose</th></tr></thead><tbody data-admin-donations></tbody></table>
+        </div>
+      </article>
+
+      <article class="admin-card" id="accounts">
+        <h2>Signed Up Accounts</h2>
+        <div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody data-admin-accounts></tbody></table>
+        </div>
+      </article>
+
+      <article class="admin-card" id="announcements">
+        <h2>Publish Announcement</h2>
+        <form class="admin-form" data-announcement-form>
+          <label>Title<input type="text" placeholder="Announcement title" required></label>
+          <label>Audience<select required><option>All families</option><option>Staff only</option><option>Advanced level</option><option>Ordinary level</option></select></label>
+          <label>Message<textarea rows="5" placeholder="Write update"></textarea></label>
+          <button class="button primary full" type="submit">Publish</button>
+          <p class="form-note" data-admin-note aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
